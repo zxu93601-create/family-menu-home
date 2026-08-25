@@ -19,7 +19,7 @@ async function rewriteDirectory(directory) {
 
     const original = await readFile(path, "utf8");
     const rewritten = original.replace(
-      /\/(assets|avatars|fridge|menu)\//g,
+      /(?<!\/family-menu-home)\/(assets|avatars|fridge|menu)\//g,
       "/family-menu-home/$1/",
     );
     if (rewritten !== original) await writeFile(path, rewritten);
